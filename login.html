@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alke Wallet - Iniciar Sesión</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light vh-100 d-flex align-items-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5 col-lg-4">
+                <div class="card shadow p-4 bg-white">
+                    <h3 class="text-center fw-bold mb-4 text-primary">Iniciar Sesión</h3>
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="rut" class="form-label fw-semibold">RUT de Usuario</label>
+                            <input type="text" class="form-control" id="rut" required placeholder="12345678-9" pattern="[0-9]{7,8}-[0-9Kk]{1}">
+                            <div class="form-text text-muted">Ingresa tu RUT sin puntos y con guión.</div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-semibold">Contraseña / ClaveÚnica</label>
+                            <input type="password" class="form-control" id="password" required placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Acceder</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://jquery.com"></script>
+    <script src="js/wallet.js"></script>
+    <script>
+        $('#loginForm').on('submit', function(e) {
+            e.preventDefault();
+            // Validación simulada exitosa
+            window.location.href = 'menu.html';
+        });
+    </script>
+</body>
+</html>

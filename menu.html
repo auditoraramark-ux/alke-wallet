@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alke Wallet - Dashboard</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="menu.html">Alke Wallet</a>
+            <button class="navbar-brand btn btn-sm btn-outline-danger ms-auto text-white p-2" onclick="window.location.href='index.html'">Salir</button>
+        </div>
+    </nav>
+    <div class="container my-5">
+        <h2 class="mb-4">Hola de nuevo, <span class="text-primary" id="userName">Usuario SENCE</span></h2>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card p-4 bg-primary text-white shadow">
+                    <h5>Saldo Disponible</h5>
+                    <h2 class="display-5 fw-bold" id="displayBalance">$0</h2>
+                </div>
+            </div>
+            <div class="col-md-6 d-flex flex-column justify-content-between">
+                <div class="row g-2 h-100">
+                    <div class="col-6"><a href="deposit.html" class="btn btn-success w-100 h-100 d-flex align-items-center justify-content-center fw-bold fs-5 shadow-sm">Depositar</a></div>
+                    <div class="col-6"><a href="sendmoney.html" class="btn btn-warning w-100 h-100 d-flex align-items-center justify-content-center fw-bold fs-5 shadow-sm">Transferir</a></div>
+                </div>
+                <a href="transactions.html" class="btn btn-secondary w-100 mt-2 py-2 fw-bold shadow-sm">Ver Historial Completo</a>
+            </div>
+        </div>
+    </div>
+    <script src="https://jquery.com"></script>
+    <script src="js/wallet.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Animación suave al cargar saldo
+            $('#displayBalance').text('$' + getBalance().toLocaleString('es-CL')).hide().fadeIn(600);
+        });
+    </script>
+</body>
+</html>

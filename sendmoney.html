@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alke Wallet - Enviar Dinero</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container my-5" style="max-width: 500px;">
+        <div class="card p-4 shadow bg-white">
+            <h3 class="fw-bold text-warning text-dark text-center mb-4">Enviar Dinero</h3>
+            <form id="sendForm">
+                <div class="mb-3">
+                    <label for="contactSearch" class="form-label fw-semibold">Buscar Contacto</label>
+                    <input type="text" class="form-control" id="contactSearch" list="contactsList" required placeholder="Escribe un nombre...">
+                    <datalist id="contactsList"></datalist>
+                </div>
+                <div class="mb-3">
+                    <label for="sendAmount" class="form-label fw-semibold">Monto a Enviar ($)</label>
+                    <input type="number" class="form-control form-control-lg" id="sendAmount" min="1" required>
+                </div>
+                <button type="submit" class="btn btn-warning w-100 py-2 fw-bold mb-2">Enviar Fondos</button>
+                <a href="menu.html" class="btn btn-outline-secondary w-100">Cancelar y Volver</a>
+            </form>
+        </div>
+    </div>
+    <script src="https://jquery.com"></script>
+    <script src="js/wallet.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Autocompletar dinámico con jQuery
+            const contacts = JSON.parse(localStorage.getItem('wallet_contacts'));
+            contacts.forEach(c => $('#contactsList').append(`<option value="${c}">`));
+        });
+
+        $('#sendForm').on('submit', function(e) {
+            e.preventDefault();
+            const amt = parseInt($('#sendAmount').val());
+            const dest = $('#contactSearch').val();
+            
+            if (amt > getBalance()) {
+                alert('Error: Fondos insuficientes.');
+            } else {
+                updateBalance(getBalance() - amt);
+                addTransaction('expense', amt, `Transferencia enviada a ${dest}`);
+                alert('¡Transferencia ejecutada correctamente!');
+                window.location.href = 'menu.html';
+            }
+        });
+    </script>
+</body>
+</html>

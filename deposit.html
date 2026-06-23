@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alke Wallet - Depositar Fondos</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container my-5" style="max-width: 500px;">
+        <div class="card p-4 shadow bg-white">
+            <h3 class="fw-bold text-success text-center mb-4">Realizar Depósito</h3>
+            <form id="depositForm">
+                <div class="mb-3">
+                    <label for="amount" class="form-label fw-semibold">Monto a Depositar ($)</label>
+                    <input type="number" class="form-control form-control-lg" id="amount" min="1000" required placeholder="Mínimo $1.000">
+                </div>
+                <button type="submit" class="btn btn-success w-100 py-2 fw-bold mb-2">Confirmar Depósito</button>
+                <a href="menu.html" class="btn btn-outline-secondary w-100">Cancelar y Volver</a>
+            </form>
+        </div>
+    </div>
+    <script src="https://jquery.com"></script>
+    <script src="js/wallet.js"></script>
+    <script>
+        $('#depositForm').on('submit', function(e) {
+            e.preventDefault();
+            const amt = parseInt($('#amount').val());
+            if(amt > 0) {
+                updateBalance(getBalance() + amt);
+                addTransaction('income', amt, 'Depósito en Efectivo Simulante');
+                alert('¡Depósito exitoso!');
+                window.location.href = 'menu.html';
+            }
+        });
+    </script>
+</body>
+</html>
